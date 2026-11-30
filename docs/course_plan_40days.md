@@ -198,6 +198,16 @@ Day 40 完成时，应该具备：
 https://github.com/Mohamad.Hachem/LangChain_Agent_Evaluation_System
 
 
+
+
+
+
+
+
+
+
+
+
 九、P0 副线（2026-11-26 新增 ,来自Claude AI）
 - 目标：AI 产品 / Agent 测试岗，先入行
 - 依据：30 份上海 JD 统计（LLM 评测 97%、Agent 67%、自动化 63%）

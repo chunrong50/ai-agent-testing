@@ -52,9 +52,8 @@ def test_02_context_passed_to_llm(agent_factory):
     # 7. 验证文档内容都传递给 LLM
     expected_num = ground_truth.get(question).get("expected_docs")
 
-    expected_docs = [
-        doc[x] for x in expected_num
-    ]
+    doc_map={ x["id"]:x  for x in retriever.docs }
+    expected_docs= [ doc_map[x]["content"] for x in expected_num ]
 
     # 拼接期望结果
     reference = "参考资料："
@@ -70,26 +69,29 @@ def test_03_knowledge_update():
 
     # 2. 初始化 FakeRetriever RAG检索功能
     retriever = FakeRetriever(documents, ["D002", "D003"])
+    doc_map = {x["id"]: x for x in retriever.docs}
 
     # 3. 保存旧知识，并更新知识库
-    old_text=documents["D002"]
+    old_text=doc_map["D002"]["content"]
 
     new_text="订单支付成功后，符合条件可以申请退款,且需要在7个工作日内"
     retriever.update("D002",new_text)
 
     # 4. 执行 Retrieval
     result=retriever.retrieve(question)
+    doc_map_new = {x["id"]: x for x in retriever.docs}
 
     # 5. 验证知识库更新
-    assert retriever.docs["D002"] == new_text
-    assert retriever.docs["D002"] != old_text
+    assert doc_map_new["D002"]["content"] == new_text
+    assert doc_map["D002"]["content"] != old_text
 
     # 6. 验证新知识能够被检索
     assert "D002" in result
 
     # 7. 验证检索到的是新知识，而不是旧知识
-    retrieved_contents = [retriever.docs[doc_id] for doc_id in result]
+    retrieved_contents = [doc_map_new[doc_id]["content"] for doc_id in result]
 
     assert new_text in retrieved_contents
     assert old_text not in retrieved_contents
+
 

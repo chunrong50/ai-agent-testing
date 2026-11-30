@@ -36,5 +36,3 @@ class Evaluator:
         return float(result.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
-
-

@@ -112,3 +112,47 @@ LLM 选择 execute_refund
 | 返回值 | `AgentState` | `AgentState` |
 
 一句话总结：**LLM 只负责“理解意图 + 选工具 + 生成参数”，所有校验和执行仍然由确定性的 Python 代码完成。** 这也是面试时最该强调的设计原则：不要信任 LLM 的输出，安全边界必须放在后端。
+
+
+# RAG 系统的工程设计,各层职责
+User Question
+     |
+     v
+  Retrieval
+     |
+     v
+知识充分性评估
+     |
+     +---- 不足 ----> 拒绝回答 / 请求补充信息
+     |
+     v
+  Context Builder
+     |
+     v
+     LLM
+     |
+     v
+  Answer Validation
+     |
+     +---- 无依据声明 ----> 拒绝 / 修正 / 降级回答
+     |
+     v
+  Final Answer
+
+具体职责：
+环节	测试重点
+Retrieval	是否召回相关知识
+知识充分性评估	是否有足够依据回答问题
+LLM	是否遵循 Context 的知识边界
+Answer Validation	是否存在无依据的业务结论
+
+
+## RAG相关知识点
+
+本次保留的知识：
+- Faithfulness：回答是否有 Context 支持。
+- Answer Relevance：回答是否真正解决用户问题。
+- Unsupported Claims：识别无依据声明。
+- Missing Constraints：识别关键业务条件遗漏。
+- RAG E2E：重点验证真正进入 LLM 的 Context 和最终回答。
+- 知识不足时的幻觉风险及多层防护架构。

@@ -7,6 +7,7 @@ from agent.plan_manager import PlanManager
 from agent.planning import Plan, Step
 from agent.state import AgentState
 from agent.tool_executor import ToolExecutor
+from rag.version_checker import VersionChecker
 from schemas.tool_schemas import get_schema
 
 
@@ -199,6 +200,8 @@ class LLMPlanAgent(LLMToolAgent):
         return state
 
 
+
+
     def build_rag_context(self,docs):
         reference = "参考资料："
 
@@ -229,13 +232,24 @@ class LLMPlanAgent(LLMToolAgent):
 
         # 如果有检索内容，把检索到的内容也加入用户输入中
         if self.retriever:
+            # 获取原始文档map：
+            doc_map={x["id"]: x for x in self.retriever.docs}
+
             # 获取RAG检索到的序号
             retrieve_num=self.retriever.retrieve(query=user_input,top_k=3)
-            # 获取RAG检索到的序号对应的文本内容
-            retriever_doc = [self.retriever.docs.get(x) for x in retrieve_num]
+            # 获取RAG检索到的序号块
+            retrieve_doc=[doc_map[x] for x in retrieve_num]
+
+            # version validate
+            valid_docs=VersionChecker(current_version=2).validate(retrieve_doc)
+
+            # 获取版本验证后对应号对应的文本内容
+            checker_doc=[x["content"]for x in valid_docs]
+
+            # retriever_doc = [self.retriever.docs.get(x) for x in retrieve_num]
 
             # RAG检索到的参考内容
-            reference=self.build_rag_context(retriever_doc)
+            reference=self.build_rag_context(checker_doc)
 
             # 更新user_input,加入参考内容
             user_input=f"用户问题：{user_input}。{reference}"

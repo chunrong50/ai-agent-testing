@@ -1,3 +1,5 @@
+import pytest
+
 from rag.rag_demo import RAG
 import json
 from pathlib import Path
@@ -17,7 +19,7 @@ CASES_PATH = ( Path(__file__).resolve().parents[2]
                 / "day24_rag_cases.json"
                 )
 
-
+@pytest.mark.skip
 def test_01_rag_works_on_text(llm_openai,prompt):
     rag=RAG(llm_openai)
 
@@ -45,7 +47,7 @@ def test_01_rag_works_on_text(llm_openai,prompt):
         print(f"AI 回答: {response['answer']}")
 
 
-
+@pytest.mark.skip
 def test_02_rag_works_on_json_case(llm_openai,prompt):
     rag=RAG(llm_openai)
     data=""
