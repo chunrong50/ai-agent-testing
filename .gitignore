@@ -6,3 +6,4 @@ reports/
 .idea/vcs.xml
 .idea/ai-agent-testing.iml
 idea/inspectionProfiles/profiles_settings.xml
+src/tem_path
