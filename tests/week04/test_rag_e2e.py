@@ -1,7 +1,7 @@
 # 完整 RAG 流程
 from rag.evaluator import Evaluator
 from tests.support.responses import  text_response
-from tests.week04.support.rag_components import documents, FakeRetriever,FakeJudge
+from tests.week04.support.rag_components import documents, FakeRetriever,FakeEvaluator
 
 documents = [
     {
@@ -178,7 +178,7 @@ def test_03_rag_hallucination(agent_factory):
     state = agent.run(user_id="U001", user_input=question)
 
 
-    judge_result=FakeJudge().evaluate(question=question,context= llm.calls[0]["message"][-1]["content"],answer=state.final_response)
+    judge_result=FakeEvaluator().evaluate(question=question,context= llm.calls[0]["message"][-1]["content"],answer=state.final_response)
 
     assert judge_result["faithfulness"]<0.8
     assert judge_result["answer_relevance"] >= 0.8

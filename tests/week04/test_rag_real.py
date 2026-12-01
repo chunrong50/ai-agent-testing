@@ -22,8 +22,8 @@ CASES_PATH = ( Path(__file__).resolve().parents[2]
                 / "datasets"
                 / "day24_rag_cases.json"
                 )
-
-@pytest.mark.skip
+# 调用真实模型测试
+# @pytest.mark.skip
 def test_01_rag_works_on_text(llm_openai):
     rag=RAG(llm_openai)
 
@@ -50,8 +50,8 @@ def test_01_rag_works_on_text(llm_openai):
         response = rag_chain.invoke({"input": q})
         print(f"AI 回答: {response['answer']}")
 
-
-@pytest.mark.skip
+# 调用真实模型测试
+# @pytest.mark.skip
 def test_02_rag_works_on_json_case(llm_openai):
     rag=RAG(llm_openai)
     data=""

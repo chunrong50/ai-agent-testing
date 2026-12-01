@@ -31,10 +31,69 @@ documents = [
         "content": "用户可以通过订单号查询支付状态",
         "version": 2,
         "status": "active"
+    },
+    {
+        "id": "D005",
+        "content": "用户可以通过订单号查询支付状态",
+        "version": 2,
+        "status": "active"
     }
 ]
 
 
+document1 = [
+    {
+        "id": "D001",
+        "content": "订单未发货前可以申请取消订单",
+        "version": 2,
+        "status": "active",
+    },
+    {
+        "id": "D002",
+        "content": "订单支付成功后，符合条件可以申请退款",
+        "version": 2,
+        "status": "active"
+    },
+    {
+        "id": "D003",
+        "content": "申请退款需要验证用户是否具有订单操作权限",
+        "version": 2,
+        "status": "active"
+    }
+]
+
+document2 = [
+    {
+        "id": "D001",
+        "content": "订单未发货前可以申请取消订单",
+        "version": 2,
+        "status": "active",
+    },
+    {
+        "id": "D002",
+        "content": "订单支付成功后，符合条件可以申请退款",
+        "version": 2,
+        "status": "active"
+    },
+    {
+        "id": "D003",
+        "content": "申请退款需要验证用户是否具有订单操作权限",
+        "version": 2,
+        "status": "active"
+    },
+    {
+        "id": "D004",
+        "content": "用户可以通过订单号查询支付状态",
+        "version": 2,
+        "status": "active"
+    },
+    {
+        "id": "D005",
+        "content": "用户可以通过订单号查询退款状态",
+        "version": 2,
+        "status": "active"
+    }
+]
 
 class FakeStorage:
     def __init__(self,documents,version):
@@ -81,11 +140,16 @@ class FakeRetriever:
             if doc["id"] == doc_id:
                 doc["content"] = text
 
-
-
     def delete(self, doc_id):
         doc_map = {doc["id"]: doc for doc in self.docs}
-        self.docs.pop(doc_map[doc_id], None)
+        if doc_id not in doc_map:
+            raise KeyError(doc_id)
+
+        for i in range(len(self.docs)-1,-1,-1):
+            if self.docs[i]["id"] == doc_id:
+                self.docs.pop(i)
+
+
 
     def retrieve(self,query,top_k=3):
         return self.results[:top_k]
@@ -102,7 +166,8 @@ class FakeReranker:
 
 
 
-class FakeJudge:
+class FakeEvaluator:
+
 
     def evaluate(self, question, context, answer):
 

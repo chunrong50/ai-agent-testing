@@ -1,6 +1,6 @@
 from rag.evaluator import Evaluator
 from tests.support.responses import  text_response
-from tests.week04.support.rag_components import documents, FakeRetriever
+from tests.week04.support.rag_components import documents, document1,document2,FakeRetriever
 
 
 
@@ -34,11 +34,10 @@ def test_01_retrieval_all_expected():
 def test_02_context_passed_to_llm(agent_factory):
     # 检索文档能否完整传递给 LLM
     # 1. 准备文档
-    doc=documents
     question = "已支付订单如何申请退款"
 
     # 2. 初始化 FakeRetriever RAG检索功能
-    retriever = FakeRetriever(doc, ["D002", "D003"])
+    retriever = FakeRetriever(document1, ["D002", "D003"])
 
     responses=[text_response("订单 ORD1001 可以申请退款")]
     # 3. 初始化 FakeLLM, RAGAgent
@@ -69,7 +68,7 @@ def test_03_knowledge_update():
     question = "已支付订单如何申请退款"
 
     # 2. 初始化 FakeRetriever RAG检索功能
-    retriever = FakeRetriever(documents, ["D002", "D003"])
+    retriever = FakeRetriever(document2, ["D002", "D003"])
     doc_map = {x["id"]: x for x in retriever.docs}
 
     # 3. 保存旧知识，并更新知识库
