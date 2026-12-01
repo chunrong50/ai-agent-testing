@@ -1,6 +1,6 @@
 
 from rag.version_checker import VersionChecker
-from tests.week04.conftest import FakeRetriever
+from tests.week04.support.rag_components import FakeRetriever
 
 documents = [
     {

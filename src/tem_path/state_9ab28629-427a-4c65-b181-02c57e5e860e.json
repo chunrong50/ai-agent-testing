@@ -1,7 +1,7 @@
 {
   "user_id": "U001",
   "user_input": "帮我查一下订单 ORD1001并退款",
-  "task_id": "1066af53-50af-4add-aa15-6f6af2e08c0e",
+  "task_id": "9ab28629-427a-4c65-b181-02c57e5e860e",
   "current_step": "step03",
   "step_states": {
     "query_order": "completed",

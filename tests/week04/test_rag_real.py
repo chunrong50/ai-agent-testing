@@ -4,6 +4,8 @@ from rag.rag_demo import RAG
 import json
 from pathlib import Path
 
+from tests.support.prompts import build_prompt
+
 PROMPT_PATH = ( Path(__file__).resolve().parents[2]
                 / "prompts"
                 / "payment_agent_system.txt"
@@ -15,12 +17,14 @@ RULES_PATH = ( Path(__file__).resolve().parents[2]
                 )
 
 CASES_PATH = ( Path(__file__).resolve().parents[2]
+                / "tests"
+                / "week04"
                 / "datasets"
                 / "day24_rag_cases.json"
                 )
 
 @pytest.mark.skip
-def test_01_rag_works_on_text(llm_openai,prompt):
+def test_01_rag_works_on_text(llm_openai):
     rag=RAG(llm_openai)
 
     raw_text = """
@@ -30,7 +34,7 @@ def test_01_rag_works_on_text(llm_openai,prompt):
     3. 高铁二等座按实际发生额报销，飞机票需提前 3 天预订方可全额报销。
     4. 餐饮补贴统一为每人每天 100 元，无需提供发票。
     """
-    rag_chain=rag.run_mini_rag(raw_text=raw_text,prompt=prompt())
+    rag_chain=rag.run_mini_rag(raw_text=raw_text,prompt=build_prompt())
 
     # 设计测试用例进行提问
     test_questions = [
@@ -48,7 +52,7 @@ def test_01_rag_works_on_text(llm_openai,prompt):
 
 
 @pytest.mark.skip
-def test_02_rag_works_on_json_case(llm_openai,prompt):
+def test_02_rag_works_on_json_case(llm_openai):
     rag=RAG(llm_openai)
     data=""
     with open(CASES_PATH, "r", encoding="utf-8") as f:
@@ -60,7 +64,7 @@ def test_02_rag_works_on_json_case(llm_openai,prompt):
     raw_text=RULES_PATH.read_text(encoding="utf-8")
 
     # rag chain
-    rag_chain=rag.run_mini_rag(raw_text=raw_text,prompt=prompt(system_prompt))
+    rag_chain=rag.run_mini_rag(raw_text=raw_text,prompt=build_prompt(system_prompt))
 
     case1=data["test_cases"][1]["question"]
     print(f"用户提问: {case1}")

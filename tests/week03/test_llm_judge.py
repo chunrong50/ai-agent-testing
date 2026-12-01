@@ -1,4 +1,4 @@
-from tests.conftest import FakeJudge
+from tests.support.fake_components import FakeJudge
 
 #负责组织输入、调用 Judge
 def evaluate_with_judge(

@@ -1,8 +1,9 @@
 
 from agent.llm_agent import LLMToolAgent
+from tests.support.fake_components import FakeLLM
 from tools.order_tool import OrderTool
 from tools.refund_tool import RefundTool
-from tests.conftest import FakeLLM, tool_response,text_response, tool_response_exception
+from tests.support.responses import  tool_response, text_response,tool_response_exception
 
 
 class MockOrderTool(OrderTool):

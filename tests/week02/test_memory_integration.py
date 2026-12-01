@@ -9,7 +9,8 @@
 from agent.llm_agent_plan import LLMPlanAgent
 from agent.memory import ShortTermMemory
 from agent.planning import Plan, Step
-from tests.conftest import FakeLLM, text_response
+from tests.support.fake_components import FakeLLM
+from tests.support.responses import  text_response
 
 
 # Memory Injection

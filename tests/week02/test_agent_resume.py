@@ -1,7 +1,8 @@
 from agent.llm_agent_plan import LLMPlanAgent
 from agent.persistence import JsonPersistence
 from agent.planning import Step, Plan
-from tests.conftest import FakeLLM,text_response
+from tests.support.fake_components import FakeLLM
+from tests.support.responses import  text_response
 
 
 def test_day17_01_checkpoint_persistence(env):

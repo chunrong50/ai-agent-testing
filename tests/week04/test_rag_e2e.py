@@ -1,7 +1,7 @@
 # 完整 RAG 流程
 from rag.evaluator import Evaluator
-from tests.conftest import text_response
-from tests.week04.conftest import FakeRetriever, FakeJudge
+from tests.support.responses import  text_response
+from tests.week04.support.rag_components import documents, FakeRetriever,FakeJudge
 
 documents = [
     {

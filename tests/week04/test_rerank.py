@@ -10,7 +10,8 @@
 # 3. 最相关的 D003、D005 位于前两名。
 # 4. 原始文档没有丢失，也没有重复。
 # 注意：测试要验证 Reranker 的排序结果，而不是直接断言一个手工构造的结果。
-from tests.week04.conftest import FakeRetriever, FakeReranker, documents
+from tests.week04.support.rag_components import FakeRetriever, FakeReranker, documents
+
 
 
 def test_01_reranker():

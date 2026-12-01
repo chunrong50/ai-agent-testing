@@ -1,0 +1,168 @@
+ai-agent-testing/
+├── config/
+├── datasets/
+│   └── day03_prompt_cases.json
+├── docs/
+│   ├── knowledge/
+│   │   ├── llm_agent的代码逻辑.md
+│   │   ├── payment_business_rules.md
+│   │   ├── python.md
+│   │   └── technical_notes.md
+│   ├── learning/
+│   │   ├── Agent完整架构图.jpg
+│   │   ├── day01-03 档案.md
+│   │   ├── day01_LLM基础知识.md
+│   │   ├── day02_Token、Tokenizer与Context Window.md
+│   │   ├── day03_Prompt Engineering 与 Prompt 测试.md
+│   │   ├── day04-day05档案.md
+│   │   ├── day04_Agent 架构与运行机制.md
+│   │   ├── day05_LLM tool calling.md
+│   │   ├── day06_tool calling 自动化测试.md
+│   │   ├── day07 档案.md
+│   │   ├── day07_Agent 架构与执行链路（一）.md
+│   │   ├── day08_Agent planning and decision.md
+│   │   ├── day09_Agent Executor与Plan 执行控制.md
+│   │   ├── day10_Agent Trace& Debugging.md
+│   │   ├── day10_档案.md
+│   │   ├── day15_Conversation History 与 Memory 的关系.md
+│   │   ├── day15_学习档案.md
+│   │   ├── day17_checkpoin 与 persistence.md
+│   │   ├── day18_LLM evulation.md
+│   │   ├── day19_LLM evluation 可靠性与一致性.md
+│   │   ├── day20_LLM 评估体系与报告.md
+│   │   ├── day21_AI Agent 自动化测试框架设计与实践.md
+│   │   ├── day23_RAG测试.md
+│   │   ├── day24_RAG深入测试-Rerank，知识库更新、幻觉分析.md
+│   │   ├── day24_学习档案.md
+│   │   ├── day25_学习档案与调整.md
+│   │   ├── 支付Agent的流程.png
+│   │   ├── 最新学习档案.md
+│   │   └── 越权执行链路示意.png
+│   ├── reviews/
+│   │   ├── day01_review.md
+│   │   ├── day02_review.md
+│   │   ├── day03_review.md
+│   │   ├── day04_review.md
+│   │   ├── day05_review.md
+│   │   ├── day06_review.md
+│   │   ├── day07_review.md
+│   │   ├── day08_review.md
+│   │   ├── day11_review.md
+│   │   ├── day19_review.md
+│   │   └── day20_review.md
+│   ├── tasks/
+│   │   ├── day01_tasks.md
+│   │   ├── day02_tasks.md
+│   │   └── day03_tasks.md
+│   ├── course_plan.md
+│   ├── course_plan_40days.md
+│   ├── learning_progress.md
+│   └── project_architechture.md
+├── prompts/
+│   ├── payment_agent_system.txt
+│   └── refund_rules.txt
+├── src/
+│   ├── agent/
+│   │   ├── __init__.py
+│   │   ├── agent.py
+│   │   ├── llm_agent.py
+│   │   ├── llm_agent_ai.py
+│   │   ├── llm_agent_plan.py
+│   │   ├── memory.py
+│   │   ├── persistence.py
+│   │   ├── plan_manager.py
+│   │   ├── planning.py
+│   │   ├── state.py
+│   │   └── tool_executor.py
+│   ├── exceptions/
+│   │   ├── __init__.py
+│   │   └── llm_exceptions.py
+│   ├── llm/
+│   │   ├── __init__.py
+│   │   ├── llm.py
+│   │   ├── llm_cli.py
+│   │   └── llm_client.py
+│   ├── mcp/
+│   │   ├── __init__.py
+│   │   ├── client.py
+│   │   └── server.py
+│   ├── rag/
+│   │   ├── __init__.py
+│   │   ├── evaluator.py
+│   │   ├── qianwen_embedding.py
+│   │   ├── rag_demo.py
+│   │   ├── retrieve.py
+│   │   └── version_checker.py
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   ├── tool_schemas.py
+│   │   └── tool_schemas_ai.py
+│   ├── tem_path/
+│   │   ├── PLAN001.json
+│   │   ├── state_054f2c95-3e2d-42e7-833e-f05707515d01.json
+│   │   ├── state_1066af53-50af-4add-aa15-6f6af2e08c0e.json
+│   │   ├── state_1fa28cfb-4b28-4b4b-abb0-6c04e715228b.json
+│   │   ├── state_2ea70dd5-5cf5-4b90-97b0-b76e9c62bca3.json
+│   ├── tools/
+│   │   ├── __init__.py
+│   │   ├── order_tool.py
+│   │   ├── permission_tool.py
+│   │   └── refund_tool.py
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── context_checker.py
+│   │   └── token_counter.py
+│   └── __init__.py
+├── tests/
+│   ├── support/
+│   │   ├── __init__.py
+│   │   ├── fake_components.py
+│   │   └── responses.py
+│   ├── week01/
+│   │   ├── __init__.py
+│   │   ├── test_agent_execution.py
+│   │   ├── test_agent_loop.py
+│   │   ├── test_agent_reliability.py
+│   │   ├── test_context_checker.py
+│   │   ├── test_llm_client.py
+│   │   ├── test_prompt_rules.py
+│   │   ├── test_token_counter.py
+│   │   ├── test_tool_calling.py
+│   │   └── test_tool_calling_ai.py
+│   ├── week02/
+│   │   ├── __init__.py
+│   │   ├── test_agent_executor.py
+│   │   ├── test_agent_memory.py
+│   │   ├── test_agent_recovery.py
+│   │   ├── test_agent_resume.py
+│   │   ├── test_agent_trace.py
+│   │   ├── test_memory_integration.py
+│   │   └── test_plan_manager.py
+│   ├── week03/
+│   │   ├── __init__.py
+│   │   ├── test_agent_factory.py
+│   │   ├── test_llm_evalution.py
+│   │   ├── test_llm_judge.py
+│   │   └── test_mcp_client.py
+│   ├── week04/
+│   │   ├── datasets/
+│   │   │   ├── __init__.py
+│   │   │   └── day24_rag_cases.json
+│   │   ├── support/
+│   │   │   ├── __init__.py
+│   │   │   └── rag_components.py
+│   │   ├── __init__.py
+│   │   ├── conftest.py
+│   │   ├── test_llm_cli.py
+│   │   ├── test_rag_e2e.py
+│   │   ├── test_rag_real.py
+│   │   ├── test_rerank.py
+│   │   ├── test_retrieval.py
+│   │   └── test_version_checker.py
+│   ├── __init__.py
+│   └── conftest.py
+├── README.md
+├── main.py
+├── pyproject.toml
+├── pytest.ini
+└── uv.lock

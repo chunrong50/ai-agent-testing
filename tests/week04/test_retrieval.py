@@ -1,6 +1,7 @@
 from rag.evaluator import Evaluator
-from tests.conftest import text_response
-from tests.week04.conftest import documents, FakeRetriever
+from tests.support.responses import  text_response
+from tests.week04.support.rag_components import documents, FakeRetriever
+
 
 
 ground_truth = {
