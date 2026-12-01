@@ -39,9 +39,9 @@ def test_01_rag_works_on_text(llm_openai):
     # 设计测试用例进行提问
     test_questions = [
         # "请问去深圳出差，住宿费标准是多少？",
-        # "飞机票有什么报销要求？",
+        "飞机票有什么报销要求？"
         # "住深圳一晚给报销多少？",  # 口语话的问题
-        "去三亚旅游住宿能报多少钱？"  # 故意设计一个知识库里完全没有的陷阱问题，测试幻觉拦截
+        # "去三亚旅游住宿能报多少钱？"  # 故意设计一个知识库里完全没有的陷阱问题，测试幻觉拦截
     ]
 
     for q in test_questions:
@@ -49,6 +49,7 @@ def test_01_rag_works_on_text(llm_openai):
         print(f"用户提问: {q}")
         response = rag_chain.invoke({"input": q})
         print(f"AI 回答: {response['answer']}")
+        assert "报销标准" in response['answer']
 
 # 调用真实模型测试
 # @pytest.mark.skip
