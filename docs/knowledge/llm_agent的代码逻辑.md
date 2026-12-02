@@ -147,12 +147,3 @@ LLM	是否遵循 Context 的知识边界
 Answer Validation	是否存在无依据的业务结论
 
 
-## RAG相关知识点
-
-本次保留的知识：
-- Faithfulness：回答是否有 Context 支持。
-- Answer Relevance：回答是否真正解决用户问题。
-- Unsupported Claims：识别无依据声明。
-- Missing Constraints：识别关键业务条件遗漏。
-- RAG E2E：重点验证真正进入 LLM 的 Context 和最终回答。
-- 知识不足时的幻觉风险及多层防护架构。

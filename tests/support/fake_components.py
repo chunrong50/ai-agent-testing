@@ -5,6 +5,7 @@ from tools.order_tool import OrderTool
 
 
 from src.exceptions.llm_exceptions import LLMServerError, LLMTimeoutError
+from tools.permission_tool import PermissionTool
 
 
 class FakeModel:
@@ -125,3 +126,8 @@ class TimeoutRetryOrderTool(OrderTool):
                 "data": copy.deepcopy(order)
             }
 
+class DenyPermissionTool(PermissionTool):
+    """模拟权限服务判定无权限。"""
+
+    def check_permission(self, user_id, order):
+        return {"success": True, "allowed": False, "reason": "无权"}

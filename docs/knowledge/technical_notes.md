@@ -74,3 +74,20 @@ Planning	决策	是否选择正确工具
 Tool Calling	工具调用	名称、参数、调用次数
 Observation	工具结果	是否正确处理返回
 Reflection	后续决策	是否继续、重试或终止
+
+
+## RAG相关知识点
+
+本次保留的知识：
+- Faithfulness：回答是否有 Context 支持。
+- Answer Relevance：回答是否真正解决用户问题。
+- Unsupported Claims：识别无依据声明。
+- Missing Constraints：识别关键业务条件遗漏。
+- RAG E2E：重点验证真正进入 LLM 的 Context 和最终回答。
+- 知识不足时的幻觉风险及多层防护架构。
+
+这里有一个重要区别：
+- Pytest：验证程序执行、业务流程和明确的断言。
+- DeepEval：评价 LLM 输出质量及 Agent 执行轨迹。
+- Ground Truth：提供正确答案或标准上下文。
+- Judge LLM：负责对输出进行语义评价。

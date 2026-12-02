@@ -3,34 +3,70 @@ from typing import Optional
 
 import pytest
 from dotenv import load_dotenv
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
 from agent.llm_agent_support_openai import LLMAgent
 from agent.llm_agent_plan import LLMPlanAgent
 from llm.llm import OpenAICompatibleLLM, ToolCallingLLM
+from tests.support.deepeval_model import QwenDeepEvalModel
 from tests.support.fake_components import FakeLLM
 from tools.order_tool import OrderTool
 from tools.permission_tool import PermissionTool
 from tools.refund_tool import RefundTool
+import pytest
+from pathlib import Path
+
+from rag.rag_demo import RAG
+from tests.support.prompts import build_prompt
+
+PROMPT_PATH = ( Path(__file__).resolve().parents[2]
+                / "prompts"
+                / "payment_agent_system.txt"
+                )
+
+RULES_PATH = ( Path(__file__).resolve().parents[2]
+                / "tests"
+                / "week04"
+                / "datasets"
+                / "refund_normal_rules.txt"
+                )
+
+
+@pytest.fixture
+def rag_chain(llm_openai):
+
+    rag=RAG(llm_openai)
+    # 系统prompt
+    system_prompt= PROMPT_PATH.read_text(encoding="utf-8")
+    # refund_business_rules
+    raw_text=RULES_PATH.read_text(encoding="utf-8")
+
+    # rag chain
+    return rag.run_mini_rag(raw_text=raw_text,prompt=build_prompt(system_prompt))
+
+
 
 
 # ---------------------------------------------------------------------------
 # 默认装配：与 Day 4 相同的 Tools（RefundTool 必须与 OrderTool 共用同一份订单数据）
 # ---------------------------------------------------------------------------
 @pytest.fixture
-def build_default_agent(llm: Optional[ToolCallingLLM] = None,
-                        orders: Optional[dict] = None) -> LLMAgent:
-    # support real openAI LLM
-    from src.tools.order_tool import OrderTool
-    from src.tools.permission_tool import PermissionTool
-    from src.tools.refund_tool import RefundTool
+def agent_compatible_openai():
 
-    order_tool = OrderTool(orders)
-    tools = {"order": order_tool,
-             "permission": PermissionTool(),
-             "refund": RefundTool(order_tool.orders)}
-    return LLMAgent(llm or OpenAICompatibleLLM(), tools)
+    def build(llm: Optional[ToolCallingLLM] = None,
+                        orders: Optional[dict] = None) -> LLMAgent:
+        # support real openAI LLM
+        from src.tools.order_tool import OrderTool
+        from src.tools.permission_tool import PermissionTool
+        from src.tools.refund_tool import RefundTool
+
+        order_tool = OrderTool(orders)
+        tools = {"order": order_tool,
+                 "permission": PermissionTool(),
+                 "refund": RefundTool(order_tool.orders)}
+        return LLMAgent(llm or OpenAICompatibleLLM(), tools)
+
+    return build
 
 
 @pytest.fixture
@@ -50,6 +86,12 @@ def llm_openai():
         api_key=os.getenv("OPENAI_API_KEY"),
         base_url=os.getenv("OPENAI_BASE_URL")
     )
+
+
+
+@pytest.fixture
+def deepeval_judge_model(llm_openai):
+    return QwenDeepEvalModel(llm_openai)
 
 
 

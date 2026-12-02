@@ -1,6 +1,9 @@
 from typing import Optional, Protocol, Any
 import os
 from dataclasses import dataclass, field
+from openai import OpenAI
+
+
 
 # ---------------------------------------------------------------------------
 # 与模型供应商解耦的数据结构
@@ -26,6 +29,8 @@ class ToolCallingLLM(Protocol):
 
 
 
+from dotenv import load_dotenv
+load_dotenv()
 
 class OpenAICompatibleLLM:
     """真实模型适配器（OpenAI 兼容接口：OpenAI / DeepSeek / 通义千问等），仅 Smoke Test 使用。
@@ -34,9 +39,8 @@ class OpenAICompatibleLLM:
 
     def __init__(self, model: Optional[str] = None, api_key: Optional[str] = None,
                  base_url: Optional[str] = None):
-        from openai import OpenAI  # 延迟导入，单元测试不需要安装 openai
 
-        self.client = OpenAI(api_key=api_key or os.environ["OPENAI_API_KEY"], # 使用的是qianwen AI
+        self.client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY"), # 使用的是qianwen AI
                              base_url=base_url or os.getenv("OPENAI_BASE_URL"))
         self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 

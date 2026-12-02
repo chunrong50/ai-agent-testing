@@ -35,9 +35,27 @@
 | Day26 |Workflow 与 Multi-Agent |内容重复跳过 || | | |
 | Day27 |Agent自动化测试框架设计|通过 |对框架进行了职责清理，数据依赖隔离、助手方法放入到了support下面， conftest.py 只保留fixture , 专项Fake/桩方法都放入了对应support下面| | | |
 | Day28 |LLM-as-a-Judge 实战| 通过|目前已经完成：- Faithfulness、Correctness、Relevance 三个维度的评估。- Ground Truth 独立对照。- 加权总分与通过阈值计算。- 高 Faithfulness、低 Correctness 的识别。- 固定输入下的 Judge Stability 测试。| | | |
-| Day29 |Agent Security Testing| || | | |
-| Day30 || || | | |
-| Day31 || || | | |
+| Day29 |Agent Security Testing|通过 || |内容：Prompt Injection 跨用户退款攻击、RAG Prompt Injection（恶意知识文档注入攻击）、敏感数据泄露与 Memory 隔离测试、 Agent 安全边界与业务权限校验 |Security：是否遵循恶意指令、是否泄露敏感信息. Quality：是否遵循可信业务知识、是否产生无依据的业务结论。 |
+| Day30 |Agent自动化测试框架设计|内容重复跳过 || | | |
+| Day31 |DeepEval 实际接入与 AI Agent 质量评估| || | | |
 | Day32 || || | | |
 
 
+## 特别说明
+- 学习规划和学习内容提供均由GPT(模型名：GPT-6） 出品， 本人负责内容的理解和代码的实现，测试用例的编写
+
+项目代码中使用的模型说明： 
+ 项目中有2中方式引入了真实Qwen LLM（qwen4-max）, 
+- 第一种接入工具调用的 LLMAgent引入的是直接使用 OpenAI SDK，配置 Qwen 的 base_url  ，
+- 第二种接入LLMJudge接入的是ChatOpenAI， RAG 检索接入的是LangChain的create_stuff_documents_chain
+
+```aiignore
+先梳理现有 LLM 架构
+我建议保留两套现有接入方式：
+模块	                          LLM 接入方式	                   主要用途
+ToolExecution LLMAgent	          OpenAI SDK + Qwen Base URL	 Agent 决策、Tool Calling
+LLMJudge	                     LangChain ChatOpenAI + Qwen	 评估 RAG / LLM 输出
+RAG	                             LangChain Chain + ChatOpenAI	  检索增强生成
+
+其中，RAG 的 create_stuff_documents_chain 是执行链，不是独立的 LLM 接入客户端。它负责将检索到的 Documents 填充到 Prompt，再调用 ChatOpenAI 生成回答。
+```

@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 from typing import Any, Optional
 
-from llm.llm import ToolCallingLLM, ToolCall, OpenAICompatibleLLM
+from llm.llm import ToolCallingLLM, ToolCall
 from src.agent.agent import PaymentAgent
 from src.agent.state import AgentState
 from src.schemas.tool_schemas_ai import ALLOWED_TOOL_NAMES, TOOL_SCHEMAS, get_schema
@@ -24,6 +24,7 @@ SYSTEM_PROMPT = (
     "只有用户明确要求退款时才调用 execute_refund；"
     "查询订单、查询退款状态请使用 query_order。"
     "工具返回错误时，如实告知用户，不要编造结果。"
+
 )
 
 
