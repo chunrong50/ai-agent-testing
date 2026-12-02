@@ -1,10 +1,9 @@
 
-import logging
 
 import pytest
-
 from llm.llm_cli import LLMCLI
 
+import logging
 logger = logging.getLogger(__name__)
 
 

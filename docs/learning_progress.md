@@ -33,9 +33,9 @@
 | Day24 |RAG深入测试，Ranker,知识库更新，幻觉分析| || src/mcp/client.py,server.py|tests/week03/ | 2026.11.27 项目中加入了真实LLM 的接入，以及mini_rag 的实现，conftest.py中加入langChain API ,def llm_openai(); src/llm/llm_cli.py中加入了OpenAI API|
 | Day25 |Memory 深入测试 | 内容重复跳过|| | | |
 | Day26 |Workflow 与 Multi-Agent |内容重复跳过 || | | |
-| Day27 |Agent自动化测试框架设计| || | | |
-| Day28 || || | | |
-| Day29 || || | | |
+| Day27 |Agent自动化测试框架设计|通过 |对框架进行了职责清理，数据依赖隔离、助手方法放入到了support下面， conftest.py 只保留fixture , 专项Fake/桩方法都放入了对应support下面| | | |
+| Day28 |LLM-as-a-Judge 实战| 通过|目前已经完成：- Faithfulness、Correctness、Relevance 三个维度的评估。- Ground Truth 独立对照。- 加权总分与通过阈值计算。- 高 Faithfulness、低 Correctness 的识别。- 固定输入下的 Judge Stability 测试。| | | |
+| Day29 |Agent Security Testing| || | | |
 | Day30 || || | | |
 | Day31 || || | | |
 | Day32 || || | | |

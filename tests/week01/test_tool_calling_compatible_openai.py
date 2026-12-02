@@ -1,4 +1,4 @@
-# tests/week02/test_tool_calling_ai.py 内容来自Claude AI
+# tests/week02/test_tool_calling_compatible_openai.py 内容来自Claude AI
 """Day 5 测试：用 FakeLLM 脚本化模拟 LLM 返回，测试稳定、免费、可重复。
 
 测什么：Agent 对 LLM 返回的 tool_calls 的处理（解析 / 校验 / 执行 / 安全控制）。
@@ -10,11 +10,16 @@ import os
 
 import pytest
 
-from src.agent.llm_agent_ai import LLMAgent, LLMResponse, OpenAICompatibleLLM, ToolCall
+from llm.llm import LLMResponse,OpenAICompatibleLLM, ToolCall
+from src.agent.llm_agent_compatible_openai import LLMAgent
 from src.schemas.tool_schemas_ai import TOOL_SCHEMAS
 from src.tools.order_tool import OrderTool
 from src.tools.permission_tool import PermissionTool
 from src.tools.refund_tool import RefundTool
+
+import logging
+logger = logging.getLogger(__name__)
+
 # day05 cases
 
 # ------------------------------ Fake LLM ------------------------------
@@ -239,13 +244,17 @@ def test_llm_exception_is_handled(env):
     assert state.status == "failed" and state.final_response == "系统执行异常，请稍后重试"
 
 
+
+
 from dotenv import load_dotenv
 load_dotenv()
 # ============================ Smoke Test（真实 LLM）============================
-@pytest.mark.skipif(not os.getenv("LLM_API_KEY"), reason="需要设置 LLM_API_KEY")     #真实调用时修改LLM_API_KEY->DEEPSEEK_API_KEY or OPENAI_API_KEY
+@pytest.mark.skipif(not os.getenv("OPENAI_API_KEY"), reason="需要设置 LLM_API_KEY")     #真实调用时修改LLM_API_KEY->DEEPSEEK_API_KEY or OPENAI_API_KEY
 def test_smoke_real_llm_selects_query_order(env):
     agent = LLMAgent(OpenAICompatibleLLM(), env["tools"])
     state = agent.run("U001", "帮我查一下订单 ORD1001 的状态")
+
+    logger.info(state.final_response)
 
     assert state.tool_calls and state.tool_calls[0] == {
         "tool_name": "query_order", "arguments": {"order_id": "ORD1001"}}

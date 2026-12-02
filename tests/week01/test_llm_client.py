@@ -1,8 +1,9 @@
 import pytest
 
 from src.exceptions.llm_exceptions import LLMTimeoutError, LLMServerError
-from src.llm.llm import FakeModel, EmptyModel, BlankModel, NotTextModel, TimeoutFakeModel, ServerErrorFakeModel, \
+from tests.support.fake_components import FakeModel, EmptyModel, BlankModel, NotTextModel, TimeoutFakeModel, ServerErrorFakeModel, \
     SpyModel
+
 from src.llm.llm_client import LLMClient
 
 

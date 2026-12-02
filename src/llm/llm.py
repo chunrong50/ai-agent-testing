@@ -1,63 +1,50 @@
-from src.exceptions.llm_exceptions import LLMServerError, LLMTimeoutError
+from typing import Optional, Protocol, Any
+import os
+from dataclasses import dataclass, field
+
+# ---------------------------------------------------------------------------
+# 与模型供应商解耦的数据结构
+# （注意：src/llm_client.py 里已有 LLMClient 类，这里叫 ToolCallingLLM 避免重名）
+# ---------------------------------------------------------------------------
+@dataclass
+class ToolCall:
+    id: str
+    name: str
+    arguments: str  # LLM 返回的是 JSON 字符串，需要 Agent 自己解析
 
 
-class FakeModel:
-    #  构造一个假模型，避免真实调用 LLM
-    def generate(self,question):
-        if len(question)<20:
-            return "订单支付成功"
-        else:
-            return "文本过长，请重新开一个窗口"
+@dataclass
+class LLMResponse:
+    # LLM 的响应，包含可选的文本内容 content 和工具调用列表 tool_calls
+    content: Optional[str] = None
+    tool_calls: list[ToolCall] = field(default_factory=list)
 
 
-class TimeoutFakeModel:
-    """模拟调用即超时的假模型"""
-    def __init__(self, timeout_seconds=30):
-        self.timeout_seconds = timeout_seconds
-
-    def generate(self, question):
-        # 模拟底层 SDK 超时，例如 requests.Timeout / openai.APITimeoutError
-        raise LLMTimeoutError(f"模型接口请求超时（>{self.timeout_seconds}s）")
+class ToolCallingLLM(Protocol):
+    # 理解为可以进行工具调用的LLM
+    def chat(self, messages: list[dict], tools: Optional[list[dict]] = None) -> LLMResponse: ... # ... Protocol协议的占位
 
 
 
 
-class NotTextModel:
-    def generate(self,question):
-        return 12345
+class OpenAICompatibleLLM:
+    """真实模型适配器（OpenAI 兼容接口：OpenAI / DeepSeek / 通义千问等），仅 Smoke Test 使用。
+    环境变量：LLM_API_KEY（必需）、LLM_BASE_URL、LLM_MODEL
+    """
 
-class EmptyModel:
-    def generate(self,question):
-        return ""
+    def __init__(self, model: Optional[str] = None, api_key: Optional[str] = None,
+                 base_url: Optional[str] = None):
+        from openai import OpenAI  # 延迟导入，单元测试不需要安装 openai
 
-class BlankModel:
-    def generate(self, question):
-        return "   "
+        self.client = OpenAI(api_key=api_key or os.environ["OPENAI_API_KEY"], # 使用的是qianwen AI
+                             base_url=base_url or os.getenv("OPENAI_BASE_URL"))
+        self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
-
-class ServerErrorFakeModel:
-    #  构造一个假模型，模拟接口返回500
-    def generate(self, question):
-        raise LLMServerError(status_code=500)
-
-
-class SpyModel:
-
-    def __init__(self):
-        self.received_question = None
-
-    def generate(self, question):
-        self.received_question = question
-        return "查询完成"
-
-class SpyModel2:
-
-    def __init__(self):
-        self.received_question = None
-
-    def generate(self, question):
-        #模型适配器收到的内容与用户不一致
-        question=str.replace(question,"6","8")
-        self.received_question = question
-        print(f"模型收到的问题是：{self.received_question}")
-        return "查询完成"
+    def chat(self, messages: list[dict], tools: Optional[list[dict]] = None) -> LLMResponse:
+        kwargs: dict[str, Any] = {"model": self.model, "messages": messages, "temperature": 0}
+        if tools:
+            kwargs["tools"] = tools
+        msg = self.client.chat.completions.create(**kwargs).choices[0].message
+        calls = [ToolCall(id=tc.id, name=tc.function.name, arguments=tc.function.arguments or "{}")
+                 for tc in (msg.tool_calls or [])]
+        return LLMResponse(content=msg.content, tool_calls=calls)

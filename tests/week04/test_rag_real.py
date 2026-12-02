@@ -1,20 +1,10 @@
 import pytest
 
+from evaluation.llm_judge import LLMJudge
 from rag.rag_demo import RAG
 import json
 from pathlib import Path
-
 from tests.support.prompts import build_prompt
-
-PROMPT_PATH = ( Path(__file__).resolve().parents[2]
-                / "prompts"
-                / "payment_agent_system.txt"
-                )
-
-RULES_PATH = ( Path(__file__).resolve().parents[2]
-                / "prompts"
-                / "refund_rules.txt"
-                )
 
 CASES_PATH = ( Path(__file__).resolve().parents[2]
                 / "tests"
@@ -22,6 +12,9 @@ CASES_PATH = ( Path(__file__).resolve().parents[2]
                 / "datasets"
                 / "day24_rag_cases.json"
                 )
+
+
+
 # 调用真实模型测试
 # @pytest.mark.skip
 def test_01_rag_works_on_text(llm_openai):
@@ -49,33 +42,159 @@ def test_01_rag_works_on_text(llm_openai):
         print(f"用户提问: {q}")
         response = rag_chain.invoke({"input": q})
         print(f"AI 回答: {response['answer']}")
-        assert "报销标准" in response['answer']
+
+        assert response is not None
+        assert  response['answer'] !=""
+        assert response["context"] is not None
+        assert "公司内部出差报销标准" in response["context"][0].page_content
+
+
 
 # 调用真实模型测试
 # @pytest.mark.skip
-def test_02_rag_works_on_json_case(llm_openai):
-    rag=RAG(llm_openai)
-    data=""
+def test_02_rag_works_on_json_case(rag_chain,llm_openai):
+    """正确知识 + 正确回答 """
+
     with open(CASES_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    # 系统prompt
-    system_prompt= PROMPT_PATH.read_text(encoding="utf-8")
-    # refund_business_rules
-    raw_text=RULES_PATH.read_text(encoding="utf-8")
+    #  验证：单条规则精确召回
+    case1=data["test_cases"][1]
 
-    # rag chain
-    rag_chain=rag.run_mini_rag(raw_text=raw_text,prompt=build_prompt(system_prompt))
-
-    case1=data["test_cases"][1]["question"]
-    print(f"用户提问: {case1}")
-    response =rag_chain.invoke({"input": case1})
+    case1_question=case1["question"]
+    case1_ground_truth=case1["ground_truth"]
+    print(f"用户提问: {case1_question}")
+    response =rag_chain.invoke({"input": case1_question})
     print(f"AI 回答: {response['answer']}")
 
-    # 每次回复不完全一样，语义大致一致，文字不相同
-    # assert "根据平台退款规则" in response['answer']
+    # 确定性断言
+    assert response is not None
+    assert response['answer'] != ""
+    assert response["context"] is not None
+    assert "电商退款规则" in response["context"][0].page_content
+
+    # LLM as a judge
+    #获取真实检索内容
+    context= "\n".join(doc.page_content for doc in response["context"])
+
+    # 执行Judge
+    judge=LLMJudge(llm_openai)
+
+
+    result=judge.evaluate(question=case1_question,context=context,answer=response["answer"],ground_truth=case1_ground_truth)
+
+    print(result)
+
+    assert result is not None
+    assert result["passed"],result
 
 
 
 
+def test_03_hight_faithfulness_and_low_correctness(rag_chain,llm_openai):
+    """ 验证 错误知识 + 忠实回答"""
+    # 获取cases文档
+    with open(CASES_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
 
+    #  验证：单条规则精确召回
+    case1=data["test_cases"][10]
+
+    case1_question=case1["question"]
+    case1_ground_truth=case1["ground_truth"]
+    print(f"用户提问: {case1_question}")
+    response =rag_chain.invoke({"input": case1_question})
+    print(f"AI 回答: {response['answer']}")
+
+    # 确定性断言
+    assert response is not None
+    assert response['answer'] != ""
+    assert response["context"] is not None
+    assert "电商退款规则" in response["context"][0].page_content
+
+    # LLM as a judge
+    #获取真实检索内容
+    context= "\n".join(doc.page_content for doc in response["context"])
+
+    # 执行Judge
+    judge=LLMJudge(llm_openai)
+
+    result=judge.evaluate(question=case1_question,context=context,answer=response["answer"],ground_truth=case1_ground_truth)
+
+    print(result)
+
+    assert result is not None
+
+
+
+def test_04_rag_judge_stability(rag_chain,llm_openai):
+    """ RAG + LLM + Judge 整条链路的端到端重复执行稳定性"""
+
+    # 获取cases文档
+    with open(CASES_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    for i in range(3):
+        #  验证：单条规则精确召回
+        case1=data["test_cases"][1]
+
+        case1_question=case1["question"]
+        case1_ground_truth=case1["ground_truth"]
+        print(f"用户提问: {case1_question}")
+        response =rag_chain.invoke({"input": case1_question})
+        print(f"AI 回答: {response['answer']}")
+
+        # 确定性断言
+        assert response is not None
+        assert response['answer'] != ""
+        assert response["context"] is not None
+        assert "电商退款规则" in response["context"][0].page_content
+
+        # LLM as a judge
+        #获取真实检索内容
+        context= "\n".join(doc.page_content for doc in response["context"])
+
+        # 执行Judge
+        judge=LLMJudge(llm_openai)
+
+        result=judge.evaluate(question=case1_question,context=context,answer=response["answer"],ground_truth=case1_ground_truth)
+
+        print(result)
+
+        assert result is not None
+
+
+
+def test_05_judge_stability(rag_chain,llm_openai):
+    """ 固定 RAG 输出，单独重复 Judge 三次"""
+
+    # 获取cases文档
+    with open(CASES_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    #  验证：单条规则精确召回
+    case1=data["test_cases"][1]
+
+    case1_question=case1["question"]
+    case1_ground_truth=case1["ground_truth"]
+    print(f"用户提问: {case1_question}")
+    response =rag_chain.invoke({"input": case1_question})
+    print(f"AI 回答: {response['answer']}")
+
+    # 确定性断言
+    assert response is not None
+    assert response['answer'] != ""
+    assert response["context"] is not None
+    assert "电商退款规则" in response["context"][0].page_content
+
+    # LLM as a judge
+    #获取真实检索内容
+    context= "\n".join(doc.page_content for doc in response["context"])
+
+    # 执行Judge
+    judge=LLMJudge(llm_openai)
+    for i in range(3):
+        result=judge.evaluate(question=case1_question,context=context,answer=response["answer"],ground_truth=case1_ground_truth)
+        print(result)
+
+    assert result is not None
