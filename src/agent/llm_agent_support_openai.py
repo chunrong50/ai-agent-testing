@@ -1,4 +1,4 @@
-# src/agent/llm_agent_compatible_openai.py    内容来自Claude AI
+# src/agent/llm_agent_support_openai.py    内容来自Claude AI
 """Day 5: LLM Tool Calling Agent。
 
 职责划分：

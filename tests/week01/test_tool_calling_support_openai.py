@@ -1,4 +1,4 @@
-# tests/week02/test_tool_calling_compatible_openai.py 内容来自Claude AI
+# tests/week02/test_tool_calling_support_openai.py 内容来自Claude AI
 """Day 5 测试：用 FakeLLM 脚本化模拟 LLM 返回，测试稳定、免费、可重复。
 
 测什么：Agent 对 LLM 返回的 tool_calls 的处理（解析 / 校验 / 执行 / 安全控制）。
@@ -11,7 +11,7 @@ import os
 import pytest
 
 from llm.llm import LLMResponse,OpenAICompatibleLLM, ToolCall
-from src.agent.llm_agent_compatible_openai import LLMAgent
+from src.agent.llm_agent_support_openai import LLMAgent
 from src.schemas.tool_schemas_ai import TOOL_SCHEMAS
 from src.tools.order_tool import OrderTool
 from src.tools.permission_tool import PermissionTool

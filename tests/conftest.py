@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
-from agent.llm_agent_compatible_openai import LLMAgent
+from agent.llm_agent_support_openai import LLMAgent
 from agent.llm_agent_plan import LLMPlanAgent
 from llm.llm import OpenAICompatibleLLM, ToolCallingLLM
 from tests.support.fake_components import FakeLLM
