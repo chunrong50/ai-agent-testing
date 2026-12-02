@@ -34,11 +34,12 @@
 | Day25 |Memory 深入测试 | 内容重复跳过|| | | |
 | Day26 |Workflow 与 Multi-Agent |内容重复跳过 || | | |
 | Day27 |Agent自动化测试框架设计|通过 |对框架进行了职责清理，数据依赖隔离、助手方法放入到了support下面， conftest.py 只保留fixture , 专项Fake/桩方法都放入了对应support下面| | | |
-| Day28 |LLM-as-a-Judge 实战| 通过|目前已经完成：- Faithfulness、Correctness、Relevance 三个维度的评估。- Ground Truth 独立对照。- 加权总分与通过阈值计算。- 高 Faithfulness、低 Correctness 的识别。- 固定输入下的 Judge Stability 测试。| | | |
+| Day28 |LLM-as-a-Judge 实战| 通过|src/evaluation/llm_judge.py|目前已经完成：- Faithfulness、Correctness、Relevance 三个维度的评估。- Ground Truth 独立对照。- 加权总分与通过阈值计算。- 高 Faithfulness、低 Correctness 的识别。- 固定输入下的 Judge Stability 测试。 | | |
 | Day29 |Agent Security Testing|通过 || |内容：Prompt Injection 跨用户退款攻击、RAG Prompt Injection（恶意知识文档注入攻击）、敏感数据泄露与 Memory 隔离测试、 Agent 安全边界与业务权限校验 |Security：是否遵循恶意指令、是否泄露敏感信息. Quality：是否遵循可信业务知识、是否产生无依据的业务结论。 |
 | Day30 |Agent自动化测试框架设计|内容重复跳过 || | | |
-| Day31 |DeepEval 实际接入与 AI Agent 质量评估| || | | |
-| Day32 || || | | |
+| Day31 |DeepEval 实际接入与 AI Agent 质量评估| ||tests/week05/test_deepeval_rag.py | | |
+| Day32 | DeepEval 与 LLM Judge  | 在Day28\Day31已掌握|| | | |
+| Day33 |LangSmith 与 Agent Trace| || | | |
 
 
 ## 特别说明

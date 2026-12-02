@@ -19,12 +19,12 @@ from pathlib import Path
 from rag.rag_demo import RAG
 from tests.support.prompts import build_prompt
 
-PROMPT_PATH = ( Path(__file__).resolve().parents[2]
+PROMPT_PATH = ( Path(__file__).resolve().parents[1]
                 / "prompts"
                 / "payment_agent_system.txt"
                 )
 
-RULES_PATH = ( Path(__file__).resolve().parents[2]
+RULES_PATH = ( Path(__file__).resolve().parents[1]
                 / "tests"
                 / "week04"
                 / "datasets"

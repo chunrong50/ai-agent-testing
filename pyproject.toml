@@ -10,6 +10,7 @@ dependencies = [
     "langchain-classic>=1.0.8",
     "langchain-core>=1.7.7",
     "langchain-openai>=1.7.4",
+    "langsmith>=0.14.17",
     "openai>=3.61.0",
     "pytest>=9.2.0",
     "tiktoken>=0.14.0",

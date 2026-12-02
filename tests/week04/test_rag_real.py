@@ -103,7 +103,16 @@ def test_03_hight_faithfulness_and_low_correctness(rag_chain,llm_openai):
     case1_question=case1["question"]
     case1_ground_truth=case1["ground_truth"]
     print(f"用户提问: {case1_question}")
-    response =rag_chain.invoke({"input": case1_question})
+
+    # config is for LangSmith trace
+    response =rag_chain.invoke({"input": case1_question}, config={
+        "run_name": "day33_real_rag_test",
+        "tags": ["day33", "rag", "integration"],
+        "metadata": {
+            "test_type": "real_rag",
+            "case_id": "RAG_001"
+        }
+    })
     print(f"AI 回答: {response['answer']}")
 
     # 确定性断言
