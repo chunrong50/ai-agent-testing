@@ -15,3 +15,9 @@ dependencies = [
     "pytest>=9.2.0",
     "tiktoken>=0.14.0",
 ]
+
+[tool.pytest.ini_options]
+markers = [
+    "smoke: PR 阶段快速冒烟测试",
+    "real_llm: 调用真实大模型接口的测试",
+]

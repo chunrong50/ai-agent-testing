@@ -17,6 +17,7 @@ CASES_PATH = ( Path(__file__).resolve().parents[2]
 
 # 调用真实模型测试
 # @pytest.mark.skip
+@pytest.mark.real_llm
 def test_01_rag_works_on_text(llm_openai):
     rag=RAG(llm_openai)
 
@@ -52,6 +53,8 @@ def test_01_rag_works_on_text(llm_openai):
 
 # 调用真实模型测试
 # @pytest.mark.skip
+@pytest.mark.real_llm
+@pytest.mark.smoke
 def test_02_rag_works_on_json_case(rag_chain,llm_openai):
     """正确知识 + 正确回答 """
 
@@ -89,8 +92,8 @@ def test_02_rag_works_on_json_case(rag_chain,llm_openai):
     assert result["passed"],result
 
 
-
-
+@pytest.mark.langsmith
+@pytest.mark.real_llm
 def test_03_hight_faithfulness_and_low_correctness(rag_chain,llm_openai):
     """ 验证 错误知识 + 忠实回答"""
     # 获取cases文档
@@ -135,7 +138,7 @@ def test_03_hight_faithfulness_and_low_correctness(rag_chain,llm_openai):
     assert result is not None
 
 
-
+@pytest.mark.real_llm
 def test_04_rag_judge_stability(rag_chain,llm_openai):
     """ RAG + LLM + Judge 整条链路的端到端重复执行稳定性"""
 
@@ -173,7 +176,7 @@ def test_04_rag_judge_stability(rag_chain,llm_openai):
         assert result is not None
 
 
-
+@pytest.mark.real_llm
 def test_05_judge_stability(rag_chain,llm_openai):
     """ 固定 RAG 输出，单独重复 Judge 三次"""
 

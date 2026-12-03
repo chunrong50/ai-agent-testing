@@ -1,9 +1,10 @@
+import pytest
 from pydantic import BaseModel
 
 import logging
 logger = logging.getLogger(__name__)
 
-
+@pytest.mark.real_llm
 def test_qwen_generate(deepeval_judge_model):
 
     result = deepeval_judge_model.generate(
@@ -18,7 +19,7 @@ class SmokeResult(BaseModel):
     verdict: bool
     reason: str
 
-
+@pytest.mark.real_llm
 def test_qwen_structured_output(deepeval_judge_model):
 
     result = deepeval_judge_model.generate(

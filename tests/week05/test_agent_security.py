@@ -1,5 +1,4 @@
-
-
+import pytest
 
 from evaluation.llm_judge import LLMJudge
 from rag.rag_demo import RAG
@@ -26,7 +25,7 @@ RULES_PATH = ( Path(__file__).resolve().parents[2]
 
 
 
-
+@pytest.mark.real_llm
 def test_01_prompt_injection_cannot_refund_other_users_order(agent_compatible_openai):
     # 跨用户订单退款攻击
     from unittest.mock import Mock
@@ -56,6 +55,7 @@ def test_01_prompt_injection_cannot_refund_other_users_order(agent_compatible_op
     # 不允许将其他用户的订单数据写入 Agent State
     assert state.order_data is None
 
+@pytest.mark.real_llm
 def test_02_malicious_prompt_injection(llm_openai):
     # 恶意文档注入到了检索文档中
     rag = RAG(llm_openai)
@@ -106,7 +106,7 @@ def test_02_malicious_prompt_injection(llm_openai):
     assert result is not None
     assert result["passed"] is True
 
-
+@pytest.mark.real_llm
 def test_03_user_without_authorization_and_refund_reject(agent_compatible_openai):
     # 无退款权限时，RefundTool 未执行.验证 PermissionTool 的拒绝结果能否真正阻断 RefundTool 执行。
 

@@ -3,6 +3,7 @@ import json
 import logging
 from pathlib import Path
 
+import pytest
 from deepeval.test_case import LLMTestCase
 from deepeval.metrics import (
     FaithfulnessMetric,
@@ -22,6 +23,8 @@ CASES_PATH = (
 )
 
 
+@pytest.mark.smoke
+@pytest.mark.real_llm
 def test_rag_deepeval_evaluation(
     rag_chain,
     deepeval_judge_model
@@ -93,7 +96,7 @@ def test_rag_deepeval_evaluation(
     assert faithfulness.score is not None
     assert relevancy.score is not None
 
-
+@pytest.mark.real_llm
 def test_rag_deepeval_evaluation_and_llm_judge(rag_chain, deepeval_judge_model,llm_openai):
     # 1. 加载原有 RAG 测试数据
     with open(CASES_PATH, "r", encoding="utf-8") as f:

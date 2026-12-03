@@ -189,3 +189,75 @@ DeepEval 自定义 Qwen 接入	    正确
 
 
 ```
+
+## LangSmith trace
+![LangSmith.png](tests/week04/support/LangSmith.png)
+
+## 设计 CI 分层执行策略
+
+阶段	            测试内容	              真实 LLM	    目的
+PR 提交	          基础测试、关键业务冒烟	   少量	        快速发现核心问题
+Nightly 定时任务  核心 RAG 回归、DeepEval	    是	        持续监控质量
+发布前	           完整 RAG 质量回归	        是	        发布质量验收
+
+```aiignore
+先给cases分类，使用@pytest.mark.smoke \ @pytest.mark.regression ...
+
+# PR：快速冒烟
+uv run pytest -m "smoke" 
+
+# Nightly：核心质量回归
+uv run pytest -m "regression"
+
+# 发布前：完整回归
+uv run pytest -m "full_regression"
+
+```
+### CI 质量门禁设计
+```aiignore
+
+PR 阶段
+1. 执行基础测试
+2. 执行关键业务真实 LLM 冒烟
+3. 检查关键业务结果及接口错误
+4. 通过,允许进入合并流程
+
+Nightly 阶段
+1. 执行核心 RAG 回归
+2. 运行 DeepEval 质量评估
+3. 与历史质量基线比较
+4. 生成质量报告，发现退化时告警
+
+发布前
+1. 执行完整真实 RAG 测试
+2. 检查业务场景质量门禁
+3. 检查性能与稳定性
+4. 全部达标, 才允许发布
+```
+
+#### PR 提交流程
+```aiignore
+Developer Push
+      │
+      ▼
+Create Pull Request
+      │
+      ▼
+GitHub Actions
+      │
+      ▼
+Install Python + uv dependencies
+      │
+      ▼
+Load API Secrets
+      │
+      ▼
+pytest -m "smoke and real_llm"
+      │
+   ┌──┴──┐
+   ▼     ▼
+ Pass  Failed
+   │     │
+ Allow  Block
+ Merge  Merge
+```
