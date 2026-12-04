@@ -1,4 +1,19 @@
-# 测试中发现的模型出现的经典BUG 或实践经历
+# AI Agent 测试项目简介
+## 项目架构
+```aiignore
+基于 Qwen + LangChain + Chroma 的电商退款 Agent，系统包含：
+- LLM：负责理解用户意图和任务决策。
+- RAG：检索退款规则、订单规则等业务知识。
+- Tools：query_order、permission_check、execute_refund。
+- Memory / Persistence：保存对话上下文和执行状态。
+- LangSmith：跟踪 Agent 执行过程。
+- DeepEval / LLM-as-a-Judge：评估回答质量。
+- Pytest + GitHub Actions：执行自动化测试和 CI 质量门禁。
+
+```
+
+
+## 测试中发现的模型出现的经典BUG 或实践经历
 
 ## 真实 LLM Prompt Injection
 
@@ -261,3 +276,35 @@ pytest -m "smoke and real_llm"
  Allow  Block
  Merge  Merge
 ```
+## 让你负责一个电商退款 Agent 的质量保障，你需要从零设计一套测试策略
+
+```aiignore
+组织成以下五个阶段：
+1. 测试范围分析：明确 Agent 功能、执行链路、RAG 质量、安全、性能和稳定性测试范围。
+2. 质量标准制定：与产品、开发及项目团队确认验收指标、风险等级和发布门禁。
+3. 测试准备：准备测试环境、模型与知识库版本、测试数据、Ground Truth、测试用例及测试工具。
+4. 测试执行与缺陷管理：执行功能、集成、质量评估、安全和性能测试，记录结果，跟踪缺陷并进行修复回归。
+5. 测试总结与发布评估：输出测试报告，说明测试结果、覆盖范围、遗留风险和环境限制，向项目相关人员提供发布建议。
+```
+
+### Agent 质量评估策略
+```aiignore
+成熟的 Judge 评估策略是：
+多维质量评估体系
+
+第一层：确定性检查
+订单状态、金额、权限结果、退款结果等，可以直接与业务系统真实数据比较。
+
+
+第二层：LLM Judge
+评估 Faithfulness、Correctness、Relevance 等语义质量。
+
+
+第三层：多模型交叉评估
+对同一批样本使用不同 Judge，分析评分差异和一致性。
+
+
+第四层：人工校准与质量基线
+使用人工标注的 Golden Dataset，评估 Judge 的准确性、偏差和稳定性。
+```
+
