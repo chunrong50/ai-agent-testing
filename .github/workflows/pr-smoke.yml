@@ -33,5 +33,6 @@ jobs:
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
           LANGSMITH_TRACING: "false"
         run: |
-#          uv run pytest -m "smoke and real_llm" -v -ra --maxfail=3
-           uv run pytest -m "rag" -v --ra --maxfail=3
+          uv run pytest -m "rag" -v --ra --maxfail=3
+#         uv run pytest -m "smoke and real_llm" -v -ra --maxfail=3
+
