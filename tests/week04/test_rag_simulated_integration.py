@@ -1,4 +1,6 @@
 # 完整 RAG 流程
+import pytest
+
 from rag.evaluator import Evaluator
 from tests.support.responses import  text_response
 from tests.week04.support.rag_components import documents, FakeRetriever,FakeEvaluator
@@ -60,7 +62,7 @@ documents_2 = [
 ]
 
 
-
+@pytest.mark.rag
 def test_01_rag_answer_faithfulness(agent_factory):
     # 1. 准备 Retriever
     question = "已支付订单如何申请退款"
