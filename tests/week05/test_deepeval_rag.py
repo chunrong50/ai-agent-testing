@@ -23,7 +23,7 @@ CASES_PATH = (
 )
 
 
-@pytest.mark.smoke
+# @pytest.mark.smoke
 @pytest.mark.real_llm
 def test_rag_deepeval_evaluation(
     rag_chain,

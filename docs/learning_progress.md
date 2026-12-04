@@ -42,11 +42,11 @@
 | Day33 |LangSmith 与 Agent Trace| 通过 || | | |
 | Day34 |LangSmith 与 Agent Trace |重复 || | | |
 | Day35 |Agent / RAG 回归测试策略| 通过|| | | |
-| Day36|完成 GitHub Actions CI 接入| || |.github/workflows/pr-smoke.yaml ,github 项目中配置密钥、创建branch 包含规则并把smoke test 加入到规则中|部分已经写入readme |
-| Day37|继续安全、性能、稳定性测试| || | | |
-| Day38|继续安全、性能、稳定性测试| || | | |
-| Day39|综合项目验收，形成完整的 Agent 测试工程| || | | |
-| Day40|综合项目验收，形成完整的 Agent 测试工程| || | | |
+| Day36|完成 GitHub Actions CI 接入| 通过||这次完成了一个完整的 PR CI 流程：1. 为真实 RAG 测试添加 Smoke 标记。2. 使用 pytest marker 筛选 PR 冒烟测试。3. 配置 GitHub Actions 自动执行。4. 配置真实 LLM API Secrets。5. 创建 PR 后自动触发测试。6. 将 rag-smoke 设置为 Required Status Check。7. 验证 Required Check 最终成功。 |.github/workflows/pr-smoke.yaml ,github 项目中配置密钥、创建branch 包含规则并把smoke test 加入到规则中|部分已经写入readme |
+| Day37|安全测试| 上面已掌握，skip|| | | |
+| Day38|Agent 性能与稳定性测试|通过 || | | |
+| Day39|综合项目验收，形成完整的 Agent 测试工程| 通过|| | | |
+| Day40|综合项目验收|通过 || | | |
 
 
 
